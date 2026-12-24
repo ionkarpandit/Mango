@@ -4,5 +4,6 @@
   </Folder>
   <Folder Name="/Services/">
     <Project Path="Mango.CouponAPI/Mango.CouponAPI.csproj" Id="f13fdf6c-7a5e-4974-aeee-be5df57d1b70" />
+    <Project Path="Mango.Services.Shared/Mango.Services.Shared.csproj" Id="2314962f-923a-4088-b51c-c34ecd0b7a6f" />
   </Folder>
 </Solution>
