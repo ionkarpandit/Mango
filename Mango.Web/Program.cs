@@ -7,10 +7,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddHttpClient();   //// Add HttpClient service for making HTTP requests: OS
+builder.Services.AddHttpClient();                                       //// Add HttpClient service for making HTTP requests: OS
+builder.Services.AddHttpClient<ICouponService, CouponService>();        //// Register the CouponService for dependency injection: OS
 
-SD.CouponAPIBase = builder.Configuration["ServiceUrls:CouponAPI"];   //// Read the CouponAPI base URL from appsettings.json and assign it to SD class: OS
-builder.Services.AddScoped<IBaseService, BaseService>();            //// Register the CouponService for dependency injection: OS
+SD.CouponAPIBase = builder.Configuration["ServiceUrls:CouponAPI"];      //// Read the CouponAPI base URL from appsettings.json and assign it to SD class: OS
+builder.Services.AddScoped<IBaseService, BaseService>();                //// Register the CouponService for dependency injection: OS
+builder.Services.AddScoped<ICouponService, CouponService>();            //// Register the CouponService for dependency injection: OS
 
 var app = builder.Build();
 

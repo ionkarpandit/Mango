@@ -12,7 +12,7 @@ namespace Mango.Web.Service
             _baseService = baseService;
         }
 
-        public async Task<ResponseDto?> CreateCouponAsync<T>(CouponDto couponDto)
+        public async Task<ResponseDto?> CreateCouponAsync(CouponDto couponDto)
         {
             return await _baseService.SendAsync(new RequestDto()
             {
@@ -22,7 +22,7 @@ namespace Mango.Web.Service
             });
         }
 
-        public async Task<ResponseDto?> DeleteCouponAsync<T>(int id)
+        public async Task<ResponseDto?> DeleteCouponAsync(int id)
         {
             return await _baseService.SendAsync(new RequestDto()
             {
@@ -31,7 +31,7 @@ namespace Mango.Web.Service
             });
         }
 
-        public async Task<ResponseDto?> GetAllCouponsAsync<T>()
+        public async Task<ResponseDto?> GetAllCouponsAsync()
         {
             return await _baseService.SendAsync(new RequestDto()
             {
@@ -40,7 +40,7 @@ namespace Mango.Web.Service
             });
         }
 
-        public async Task<ResponseDto?> GetCouponByCodeAsync<T>(string code)
+        public async Task<ResponseDto?> GetCouponByCodeAsync(string code)
         {
             return await _baseService.SendAsync(new RequestDto()
             {
@@ -49,7 +49,7 @@ namespace Mango.Web.Service
             });
         }
 
-        public async Task<ResponseDto?> GetCouponByIdAsync<T>(int id)
+        public async Task<ResponseDto?> GetCouponByIdAsync(int id)
         {
             return await _baseService.SendAsync(new RequestDto()
             {
@@ -58,7 +58,7 @@ namespace Mango.Web.Service
             });
         }
 
-        public async Task<ResponseDto?> UpdateCouponAsync<T>(CouponDto couponDto)
+        public async Task<ResponseDto?> UpdateCouponAsync(CouponDto couponDto)
         {
             return await _baseService.SendAsync(new RequestDto()
             {
