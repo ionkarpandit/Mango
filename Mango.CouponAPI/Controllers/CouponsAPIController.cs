@@ -60,9 +60,30 @@ public class CouponsAPIController : ControllerBase
         }
 
         if (!_response.IsSuccess) return BadRequest(_response);
-        else return Ok(_response);
+        else return Ok(_response);        
+    }
 
-        
+    // GET: api/Coupon/5
+    [HttpGet("GetByCode/{code}")]
+    public async Task<ActionResult<Coupon>> GetCouponByCode(string code)
+    {
+        try
+        {
+            var obj = await _db.Coupons.FirstOrDefaultAsync(c => c.CouponCode.ToLower() == code.ToLower());
+            _response.Result = _mapper.Map<CouponDto>(obj);
+            if (obj == null)
+            {
+                return NotFound(_response);
+            }
+        }
+        catch (Exception ex)
+        {
+            _response.IsSuccess = false;
+            _response.ErrorMessage = ex.Message;
+        }
+
+        if (!_response.IsSuccess) return BadRequest(_response);
+        else return Ok(_response);
     }
 
     // PUT: api/Coupon/5
